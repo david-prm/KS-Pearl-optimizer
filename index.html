@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -13,19 +13,23 @@
 <body>
   <div class="app-container">
     <header class="app-header">
-      <h1>CHEST GRID OPTIMIZER</h1>
-      <p class="subtitle">Exact finite-budget dynamic program</p>
+      <div class="lang-switcher" id="lang-switcher">
+        <button type="button" class="lang-btn active" data-lang="en">English</button>
+        <button type="button" class="lang-btn" data-lang="ko">한국어</button>
+      </div>
+      <h1 data-i18n="title">CHEST GRID OPTIMIZER</h1>
+      <p class="subtitle" data-i18n="subtitle">Exact finite-budget dynamic program</p>
     </header>
 
     <section class="card">
-      <h2>Resources</h2>
+      <h2 data-i18n="resources">Resources</h2>
       <div class="resource-row">
         <div class="input-group">
-          <label for="keys-input">Remaining keys</label>
+          <label for="keys-input" data-i18n="remainingKeys">Remaining keys</label>
           <input type="number" id="keys-input" min="0" step="1" value="1500" inputmode="numeric" />
         </div>
         <div class="input-group">
-          <label>Free refreshes (0–3)</label>
+          <label data-i18n="freeRefreshesLabel">Free refreshes (0–3)</label>
           <div class="refresh-selector" id="refresh-selector">
             <button type="button" class="refresh-btn active" data-val="0">0</button>
             <button type="button" class="refresh-btn" data-val="1">1</button>
@@ -38,16 +42,16 @@
 
     <section class="card">
       <div class="grid-header">
-        <h2>Current grid composition (9 chests total)</h2>
-        <button type="button" id="reset-grid-btn" class="text-btn">Reset (0/0/0)</button>
+        <h2 data-i18n="gridTitle">Current grid composition (9 chests total)</h2>
+        <button type="button" id="reset-grid-btn" class="text-btn" data-i18n="resetGrid">Reset (0/0/0)</button>
       </div>
-      <p class="hint">Tap a chest to cycle Grey → Blue → Gold, or use the counters below.</p>
+      <p class="hint" data-i18n="gridHint">Tap a chest to cycle Grey → Blue → Gold, or use the counters below.</p>
 
       <div class="chest-grid" id="chest-grid"></div>
 
       <div class="counters-list">
         <div class="counter-row">
-          <span class="color-label gold-text">Gold chests</span>
+          <span class="color-label gold-text" data-i18n="goldChests">Gold chests</span>
           <div class="counter-controls">
             <button type="button" class="step-btn" data-color="gold" data-delta="-1">−</button>
             <input type="number" id="gold-input" min="0" max="9" value="2" inputmode="numeric" />
@@ -55,7 +59,7 @@
           </div>
         </div>
         <div class="counter-row">
-          <span class="color-label blue-text">Blue chests</span>
+          <span class="color-label blue-text" data-i18n="blueChests">Blue chests</span>
           <div class="counter-controls">
             <button type="button" class="step-btn" data-color="blue" data-delta="-1">−</button>
             <input type="number" id="blue-input" min="0" max="9" value="2" inputmode="numeric" />
@@ -63,7 +67,7 @@
           </div>
         </div>
         <div class="counter-row">
-          <span class="color-label grey-text">Grey chests</span>
+          <span class="color-label grey-text" data-i18n="greyChests">Grey chests</span>
           <div class="counter-controls">
             <button type="button" class="step-btn" data-color="grey" data-delta="-1">−</button>
             <input type="number" id="grey-input" min="0" max="9" value="5" inputmode="numeric" />
@@ -76,15 +80,15 @@
     </section>
 
     <div class="button-row">
-      <button type="button" id="calculate-btn" class="primary-btn">Calculate optimal strategy</button>
-      <button type="button" id="done-btn" class="done-btn" disabled>Done</button>
+      <button type="button" id="calculate-btn" class="primary-btn" data-i18n="calculateBtn">Calculate optimal strategy</button>
+      <button type="button" id="done-btn" class="done-btn" data-i18n="doneBtn" disabled>Done</button>
     </div>
 
     <section class="card result-card hidden" id="result-card">
       <pre id="result-output" class="result-output"></pre>
     </section>
 
-    <footer class="model-footer">
+    <footer class="model-footer" data-i18n="footer">
       Model: Gold 13.40 (8.5%) | Blue 4.22 (24.0%) | Grey 1.75 (67.5%) expected pearls.
     </footer>
   </div>
