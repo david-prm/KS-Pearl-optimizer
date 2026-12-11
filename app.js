@@ -5,7 +5,7 @@ const P_GREY = 0.675;
 
 const REWARD_GOLD = 13.40;
 const REWARD_BLUE = 4.22;
-const REWARD_GREY = 1.75;
+const REWARD_GREY = 1.752;
 
 const OPEN_COST = 60;
 const PAID_REFRESH_COST = 90;
