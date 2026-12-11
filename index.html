@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Chest Grid Optimizer</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <header class="app-header">
+      <h1>CHEST GRID OPTIMIZER</h1>
+      <p class="subtitle">Exact finite-budget dynamic program</p>
+    </header>
+
+    <section class="card">
+      <h2>Resources</h2>
+      <div class="resource-row">
+        <div class="input-group">
+          <label for="keys-input">Remaining keys</label>
+          <input type="number" id="keys-input" min="0" step="1" value="1500" inputmode="numeric" />
+        </div>
+        <div class="input-group">
+          <label>Free refreshes (0–3)</label>
+          <div class="refresh-selector" id="refresh-selector">
+            <button type="button" class="refresh-btn active" data-val="0">0</button>
+            <button type="button" class="refresh-btn" data-val="1">1</button>
+            <button type="button" class="refresh-btn" data-val="2">2</button>
+            <button type="button" class="refresh-btn" data-val="3">3</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="grid-header">
+        <h2>Current grid composition (9 chests total)</h2>
+        <button type="button" id="reset-grid-btn" class="text-btn">Reset (0/0/0)</button>
+      </div>
+      <p class="hint">Tap a chest to cycle Grey → Blue → Gold, or use the counters below.</p>
+
+      <div class="chest-grid" id="chest-grid"></div>
+
+      <div class="counters-list">
+        <div class="counter-row">
+          <span class="color-label gold-text">Gold chests</span>
+          <div class="counter-controls">
+            <button type="button" class="step-btn" data-color="gold" data-delta="-1">−</button>
+            <input type="number" id="gold-input" min="0" max="9" value="2" inputmode="numeric" />
+            <button type="button" class="step-btn" data-color="gold" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <span class="color-label blue-text">Blue chests</span>
+          <div class="counter-controls">
+            <button type="button" class="step-btn" data-color="blue" data-delta="-1">−</button>
+            <input type="number" id="blue-input" min="0" max="9" value="2" inputmode="numeric" />
+            <button type="button" class="step-btn" data-color="blue" data-delta="1">+</button>
+          </div>
+        </div>
+        <div class="counter-row">
+          <span class="color-label grey-text">Grey chests</span>
+          <div class="counter-controls">
+            <button type="button" class="step-btn" data-color="grey" data-delta="-1">−</button>
+            <input type="number" id="grey-input" min="0" max="9" value="5" inputmode="numeric" />
+            <button type="button" class="step-btn" data-color="grey" data-delta="1">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-bar" id="total-bar">Total: <strong>9</strong> / 9 chests</div>
+    </section>
+
+    <div class="button-row">
+      <button type="button" id="calculate-btn" class="primary-btn">Calculate optimal strategy</button>
+      <button type="button" id="done-btn" class="done-btn" disabled>Done</button>
+    </div>
+
+    <section class="card result-card hidden" id="result-card">
+      <pre id="result-output" class="result-output"></pre>
+    </section>
+
+    <footer class="model-footer">
+      Model: Gold 13.40 (8.5%) | Blue 4.22 (24.0%) | Grey 1.75 (67.5%) expected pearls.
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
